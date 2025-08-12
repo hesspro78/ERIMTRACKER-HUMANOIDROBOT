@@ -472,9 +472,22 @@ const AuraRobotBackground = ({ className = '' }) => {
               </motion.div>
             </motion.div>
 
-            {/* Jambes */}
+            {/* Jambes avec finition métallique */}
             <motion.div
-              className="absolute bottom-0 left-1/4 transform -translate-x-1/2 w-5 h-20 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+              className="absolute bottom-0 left-1/4 transform -translate-x-1/2 w-5 h-20 rounded-lg border border-slate-600"
+              style={{
+                background: `
+                  linear-gradient(180deg,
+                    rgba(30, 41, 59, 0.9) 0%,
+                    rgba(15, 23, 42, 1) 50%,
+                    rgba(0, 0, 0, 1) 100%
+                  )
+                `,
+                boxShadow: `
+                  inset 0 0 5px rgba(255, 255, 255, 0.05),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.1)
+                `
+              }}
               animate={{
                 scaleY: [1, 0.98, 1]
               }}
@@ -483,9 +496,39 @@ const AuraRobotBackground = ({ className = '' }) => {
                 repeat: Infinity,
                 ease: "easeInOut"
               }}
-            />
+            >
+              {/* Genou lumineux */}
+              <motion.div
+                className="absolute top-8 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-violet-500 rounded-full border border-slate-500"
+                animate={{
+                  boxShadow: [
+                    '0 0 3px rgba(139, 92, 246, 0.6)',
+                    '0 0 8px rgba(139, 92, 246, 1)',
+                    '0 0 3px rgba(139, 92, 246, 0.6)'
+                  ]
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+            </motion.div>
             <motion.div
-              className="absolute bottom-0 right-1/4 transform translate-x-1/2 w-5 h-20 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+              className="absolute bottom-0 right-1/4 transform translate-x-1/2 w-5 h-20 rounded-lg border border-slate-600"
+              style={{
+                background: `
+                  linear-gradient(180deg,
+                    rgba(30, 41, 59, 0.9) 0%,
+                    rgba(15, 23, 42, 1) 50%,
+                    rgba(0, 0, 0, 1) 100%
+                  )
+                `,
+                boxShadow: `
+                  inset 0 0 5px rgba(255, 255, 255, 0.05),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.1)
+                `
+              }}
               animate={{
                 scaleY: [1, 0.98, 1]
               }}
@@ -495,7 +538,25 @@ const AuraRobotBackground = ({ className = '' }) => {
                 ease: "easeInOut",
                 delay: 0.2
               }}
-            />
+            >
+              {/* Genou lumineux */}
+              <motion.div
+                className="absolute top-8 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-violet-500 rounded-full border border-slate-500"
+                animate={{
+                  boxShadow: [
+                    '0 0 3px rgba(139, 92, 246, 0.6)',
+                    '0 0 8px rgba(139, 92, 246, 1)',
+                    '0 0 3px rgba(139, 92, 246, 0.6)'
+                  ]
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.2
+                }}
+              />
+            </motion.div>
           </motion.div>
 
           {/* Effets de lumière autour du robot */}
