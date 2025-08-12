@@ -77,18 +77,18 @@ const ClockingInterface = ({ onAdminAccess }) => {
         {/* Overlay léger pour améliorer la lisibilité sans masquer le robot */}
         <div className="absolute inset-0 bg-black/20 backdrop-blur-[0.5px]"></div>
         
-        {/* Background animated elements - keep them but ensure they are behind the overlay */}
+        {/* Background animated elements - reduced opacity to allow robot to show */}
         <div className="absolute inset-0 overflow-hidden z-0">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse" 
+          <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500/5 rounded-full blur-3xl animate-pulse"
                style={{ filter: 'blur(60px)' }}></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000"
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-pulse delay-1000"
                style={{ filter: 'blur(80px)' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl animate-pulse delay-500"
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl animate-pulse delay-500"
                style={{ filter: 'blur(70px)' }}></div>
-          
+
           {/* Light trails */}
-          <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-transparent via-white/10 to-transparent animate-pulse delay-300" />
-          <div className="absolute top-0 right-1/3 w-1 h-full bg-gradient-to-b from-transparent via-purple-400/20 to-transparent animate-pulse delay-700" />
+          <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-transparent via-white/3 to-transparent animate-pulse delay-300" />
+          <div className="absolute top-0 right-1/3 w-1 h-full bg-gradient-to-b from-transparent via-purple-400/5 to-transparent animate-pulse delay-700" />
         </div>
 
       <div className="relative z-10 w-full max-w-md">
