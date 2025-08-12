@@ -266,12 +266,25 @@ const AuraRobotBackground = ({ className = '' }) => {
               />
             </motion.div>
 
-            {/* Bras mécaniques articulés */}
+            {/* Bras mécaniques articulés avec finition métallique */}
             <motion.div
-              className="absolute top-8 -left-8 w-6 h-24 bg-gradient-to-b from-slate-700 to-slate-900 rounded-lg border border-slate-600"
+              className="absolute top-8 -left-8 w-6 h-24 rounded-lg border border-slate-500"
               style={{
                 transformOrigin: 'top center',
-                boxShadow: '0 0 10px rgba(99, 102, 241, 0.3)'
+                background: `
+                  linear-gradient(135deg,
+                    rgba(15, 23, 42, 0.95) 0%,
+                    rgba(30, 41, 59, 0.9) 25%,
+                    rgba(71, 85, 105, 0.7) 50%,
+                    rgba(30, 41, 59, 0.9) 75%,
+                    rgba(15, 23, 42, 0.95) 100%
+                  )
+                `,
+                boxShadow: `
+                  0 0 10px rgba(99, 102, 241, 0.3),
+                  inset 0 0 8px rgba(255, 255, 255, 0.05),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.1)
+                `
               }}
               animate={{
                 rotate: [-10, 10, -10],
@@ -283,28 +296,48 @@ const AuraRobotBackground = ({ className = '' }) => {
                 ease: "easeInOut"
               }}
             >
-              {/* Joint lumineux */}
+              {/* Joint articulé lumineux */}
               <motion.div
-                className="absolute top-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-indigo-500 rounded-full"
+                className="absolute top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full border-2 border-slate-400"
+                style={{
+                  background: `
+                    radial-gradient(circle,
+                      rgba(99, 102, 241, 0.8) 0%,
+                      rgba(71, 85, 105, 0.9) 70%,
+                      rgba(15, 23, 42, 1) 100%
+                    )
+                  `
+                }}
                 animate={{
                   boxShadow: [
-                    '0 0 5px rgba(99, 102, 241, 0.8)',
-                    '0 0 12px rgba(99, 102, 241, 1)',
-                    '0 0 5px rgba(99, 102, 241, 0.8)'
-                  ]
+                    '0 0 5px rgba(99, 102, 241, 0.8), inset 0 0 3px rgba(255, 255, 255, 0.3)',
+                    '0 0 12px rgba(99, 102, 241, 1), inset 0 0 6px rgba(255, 255, 255, 0.5)',
+                    '0 0 5px rgba(99, 102, 241, 0.8), inset 0 0 3px rgba(255, 255, 255, 0.3)'
+                  ],
+                  rotate: [0, 360]
                 }}
                 transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut"
+                  boxShadow: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+                  rotate: { duration: 8, repeat: Infinity, ease: "linear" }
                 }}
               />
-              
-              {/* Avant-bras */}
+
+              {/* Avant-bras articulé */}
               <motion.div
-                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-16 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-16 rounded-lg border border-slate-600"
                 style={{
-                  transformOrigin: 'top center'
+                  transformOrigin: 'top center',
+                  background: `
+                    linear-gradient(180deg,
+                      rgba(30, 41, 59, 0.9) 0%,
+                      rgba(15, 23, 42, 1) 50%,
+                      rgba(0, 0, 0, 1) 100%
+                    )
+                  `,
+                  boxShadow: `
+                    inset 0 0 5px rgba(255, 255, 255, 0.05),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1)
+                  `
                 }}
                 animate={{
                   rotate: [-5, 15, -5]
@@ -315,7 +348,25 @@ const AuraRobotBackground = ({ className = '' }) => {
                   ease: "easeInOut",
                   delay: 0.5
                 }}
-              />
+              >
+                {/* Joint du coude */}
+                <motion.div
+                  className="absolute top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-indigo-500 rounded-full border border-slate-500"
+                  animate={{
+                    boxShadow: [
+                      '0 0 3px rgba(99, 102, 241, 0.6)',
+                      '0 0 8px rgba(99, 102, 241, 1)',
+                      '0 0 3px rgba(99, 102, 241, 0.6)'
+                    ]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 0.3
+                  }}
+                />
+              </motion.div>
             </motion.div>
 
             {/* Bras droit */}
