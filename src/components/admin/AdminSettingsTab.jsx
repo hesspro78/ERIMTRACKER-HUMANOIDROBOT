@@ -32,6 +32,9 @@ const AdminSettingsTab = () => {
   const [logoPreview, setLogoPreview] = useState(appLogo);
   const [tempClockingBackground, setTempClockingBackground] = useState(clockingBackground);
   const [backgroundPreview, setBackgroundPreview] = useState(clockingBackground);
+  const [tempVideoBackground, setTempVideoBackground] = useState(videoBackground);
+  const [videoPreview, setVideoPreview] = useState(videoBackground);
+  const [tempBackgroundType, setTempBackgroundType] = useState(backgroundType);
   const [tempClockInMessage, setTempClockInMessage] = useState(clockInMessage);
   const [tempClockOutMessage, setTempClockOutMessage] = useState(clockOutMessage);
   const [tempNotificationDuration, setTempNotificationDuration] = useState(notificationDuration);
