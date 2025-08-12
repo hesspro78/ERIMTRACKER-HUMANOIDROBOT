@@ -188,8 +188,11 @@ const App = () => {
     <ThemeProvider>
       <AuthProvider>
         <AppSettingsProvider>
-          <div className="min-h-screen bg-background text-foreground">
-            <AppContent />
+          <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
+            <AuraRobotBackground />
+            <div className="relative z-10">
+              <AppContent />
+            </div>
             <Toaster />
             <GlobalRobotAnimation />
           </div>
