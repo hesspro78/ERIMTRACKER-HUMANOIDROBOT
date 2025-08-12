@@ -7,7 +7,7 @@ import QRScannerPage from './QRScannerPage';
 import VideoBackground from './VideoBackground';
 
 const ClockingInterface = ({ onAdminAccess }) => {
-  const { appName, appLogo, clockingBackground } = useAppSettings();
+  const { appName, appLogo, clockingBackground, videoBackground, backgroundType } = useAppSettings();
   const [view, setView] = useState('main'); // 'main' or 'scanner'
   const [adminKeySequence, setAdminKeySequence] = useState('');
   const [currentTime, setCurrentTime] = useState(new Date());
