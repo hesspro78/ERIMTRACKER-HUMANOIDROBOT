@@ -32,11 +32,11 @@
 }
 
 body {
-  background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--background) / 0.9) 50%, hsl(var(--background) / 0.8) 100%);
   color: hsl(var(--foreground));
   font-family: 'Inter', sans-serif;
   min-height: 100vh;
   transition: background 0.3s ease, color 0.3s ease;
+  background: transparent;
 }
 
 .gradient-bg {
