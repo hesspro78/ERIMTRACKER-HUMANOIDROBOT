@@ -11,6 +11,7 @@ import { AppSettingsProvider, useAppSettings } from '@/contexts/AppSettingsConte
 import { ThemeProvider, useTheme } from '@/contexts/ThemeContext';
 import NotificationToast from '@/components/NotificationToast'; // Import de NotificationToast ici
 import GlobalRobotAnimation from '@/components/GlobalRobotAnimation'; // Import du système d'animation global
+import AuraRobotBackground from '@/components/AuraRobotBackground'; // Import du robot d'arrière-plan AURA
 
 const MainApp = () => {
   const { session, loading: authLoading, userProfile } = useAuth();
