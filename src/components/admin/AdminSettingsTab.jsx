@@ -115,6 +115,18 @@ const AdminSettingsTab = () => {
       reader.readAsDataURL(file);
     }
   };
+
+  const handleVideoBackgroundChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setVideoPreview(reader.result);
+        setTempVideoBackground(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
   
   const handleUpdateAppSettings = () => {
     setAppName(tempAppName);
@@ -123,7 +135,7 @@ const AdminSettingsTab = () => {
     setClockInMessage(tempClockInMessage);
     setClockOutMessage(tempClockOutMessage);
     setNotificationDuration(tempNotificationDuration); // Save new duration
-    toast({ title: "Succès", description: "Param��tres de l'application mis à jour." });
+    toast({ title: "Succès", description: "Paramètres de l'application mis à jour." });
   };
 
   return (
