@@ -7,8 +7,9 @@ import { TabsContent } from '@/components/ui/tabs';
 import { toast } from '@/components/ui/use-toast';
 import { useAuth } from '@/hooks/useAuth.jsx';
 import { useAppSettings } from '@/contexts/AppSettingsContext';
-import { Save, Image as ImageIcon, KeyRound, ImagePlus, MessageSquare, Timer } from 'lucide-react';
+import { Save, Image as ImageIcon, KeyRound, ImagePlus, MessageSquare, Timer, Video, Monitor } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const AdminSettingsTab = () => {
   const { user, updateUserInContext } = useAuth();
