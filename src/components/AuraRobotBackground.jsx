@@ -1,0 +1,413 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+
+const AuraRobotBackground = ({ className = '' }) => {
+  return (
+    <div className={`fixed inset-0 z-0 overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-black ${className}`}>
+      {/* Grille de fond futuriste */}
+      <motion.div
+        className="absolute inset-0 opacity-10"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '80px 80px'
+        }}
+        animate={{
+          backgroundPosition: ['0px 0px', '80px 80px']
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: "linear"
+        }}
+      />
+
+      {/* Particules flottantes */}
+      {[...Array(15)].map((_, i) => (
+        <motion.div
+          key={`particle-${i}`}
+          className="absolute w-1 h-1 bg-indigo-400 rounded-full"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+            boxShadow: '0 0 6px rgba(99, 102, 241, 0.8)'
+          }}
+          animate={{
+            y: [0, -20, 0],
+            opacity: [0.3, 1, 0.3],
+            scale: [0.5, 1.2, 0.5]
+          }}
+          transition={{
+            duration: 3 + Math.random() * 2,
+            repeat: Infinity,
+            delay: Math.random() * 3,
+            ease: "easeInOut"
+          }}
+        />
+      ))}
+
+      {/* Robot AURA au centre-droit */}
+      <div className="absolute right-20 top-1/2 transform -translate-y-1/2">
+        <motion.div
+          className="relative w-64 h-80"
+          animate={{
+            y: [-3, 3, -3],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          {/* Aura énergétique autour du robot */}
+          <motion.div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, transparent 70%)',
+              filter: 'blur(20px)'
+            }}
+            animate={{
+              scale: [1, 1.1, 1],
+              opacity: [0.5, 0.8, 0.5]
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+
+          {/* Corps principal du robot */}
+          <motion.div
+            className="relative z-10 w-32 h-48 mx-auto"
+            animate={{
+              rotateY: [-2, 2, -2],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >
+            {/* Torse futuriste */}
+            <motion.div
+              className="w-full h-32 bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl relative overflow-hidden border border-slate-700"
+              style={{
+                boxShadow: '0 0 20px rgba(99, 102, 241, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.05)'
+              }}
+            >
+              {/* Lignes néon sur le torse */}
+              <motion.div
+                className="absolute top-4 left-1/2 transform -translate-x-1/2 w-16 h-0.5 bg-gradient-to-r from-transparent via-indigo-400 to-transparent"
+                animate={{
+                  opacity: [0.5, 1, 0.5],
+                  scaleX: [0.8, 1.2, 0.8]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+              <motion.div
+                className="absolute top-8 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-gradient-to-r from-transparent via-violet-400 to-transparent"
+                animate={{
+                  opacity: [0.5, 1, 0.5],
+                  scaleX: [1.2, 0.8, 1.2]
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.3
+                }}
+              />
+
+              {/* Panneau central lumineux */}
+              <motion.div
+                className="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg"
+                style={{
+                  boxShadow: '0 0 15px rgba(99, 102, 241, 0.8)'
+                }}
+                animate={{
+                  boxShadow: [
+                    '0 0 15px rgba(99, 102, 241, 0.8)',
+                    '0 0 25px rgba(139, 92, 246, 1)',
+                    '0 0 15px rgba(99, 102, 241, 0.8)'
+                  ]
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+            </motion.div>
+
+            {/* Tête futuriste avec visage pixelisé */}
+            <motion.div
+              className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-gradient-to-b from-slate-700 to-slate-800 rounded-xl relative overflow-hidden border border-slate-600"
+              style={{
+                boxShadow: '0 0 15px rgba(99, 102, 241, 0.4)'
+              }}
+              animate={{
+                rotateX: [-1, 1, -1],
+                rotateY: [-3, 3, -3]
+              }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              {/* Visage pixelisé AURA */}
+              <div className="absolute inset-2 grid grid-cols-6 grid-rows-6 gap-0.5">
+                {[...Array(36)].map((_, i) => (
+                  <motion.div
+                    key={`pixel-${i}`}
+                    className="bg-indigo-400 rounded-sm"
+                    style={{
+                      opacity: Math.random() > 0.7 ? 1 : 0
+                    }}
+                    animate={{
+                      opacity: [0, 1, 0],
+                      backgroundColor: [
+                        'rgb(99, 102, 241)',
+                        'rgb(139, 92, 246)',
+                        'rgb(59, 130, 246)',
+                        'rgb(99, 102, 241)'
+                      ]
+                    }}
+                    transition={{
+                      duration: 1 + Math.random(),
+                      repeat: Infinity,
+                      delay: Math.random() * 2,
+                      ease: "easeInOut"
+                    }}
+                  />
+                ))}
+              </div>
+
+              {/* Yeux lumineux */}
+              <motion.div
+                className="absolute top-3 left-3 w-2 h-2 bg-cyan-400 rounded-full"
+                animate={{
+                  boxShadow: [
+                    '0 0 5px rgba(34, 211, 238, 1)',
+                    '0 0 15px rgba(34, 211, 238, 1)',
+                    '0 0 5px rgba(34, 211, 238, 1)'
+                  ]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+              <motion.div
+                className="absolute top-3 right-3 w-2 h-2 bg-cyan-400 rounded-full"
+                animate={{
+                  boxShadow: [
+                    '0 0 5px rgba(34, 211, 238, 1)',
+                    '0 0 15px rgba(34, 211, 238, 1)',
+                    '0 0 5px rgba(34, 211, 238, 1)'
+                  ]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.1
+                }}
+              />
+            </motion.div>
+
+            {/* Bras mécaniques articulés */}
+            <motion.div
+              className="absolute top-8 -left-8 w-6 h-24 bg-gradient-to-b from-slate-700 to-slate-900 rounded-lg border border-slate-600"
+              style={{
+                transformOrigin: 'top center',
+                boxShadow: '0 0 10px rgba(99, 102, 241, 0.3)'
+              }}
+              animate={{
+                rotate: [-10, 10, -10],
+                y: [0, -2, 0]
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              {/* Joint lumineux */}
+              <motion.div
+                className="absolute top-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-indigo-500 rounded-full"
+                animate={{
+                  boxShadow: [
+                    '0 0 5px rgba(99, 102, 241, 0.8)',
+                    '0 0 12px rgba(99, 102, 241, 1)',
+                    '0 0 5px rgba(99, 102, 241, 0.8)'
+                  ]
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+              
+              {/* Avant-bras */}
+              <motion.div
+                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-16 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+                style={{
+                  transformOrigin: 'top center'
+                }}
+                animate={{
+                  rotate: [-5, 15, -5]
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.5
+                }}
+              />
+            </motion.div>
+
+            {/* Bras droit */}
+            <motion.div
+              className="absolute top-8 -right-8 w-6 h-24 bg-gradient-to-b from-slate-700 to-slate-900 rounded-lg border border-slate-600"
+              style={{
+                transformOrigin: 'top center',
+                boxShadow: '0 0 10px rgba(99, 102, 241, 0.3)'
+              }}
+              animate={{
+                rotate: [10, -10, 10],
+                y: [0, -2, 0]
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              {/* Joint lumineux */}
+              <motion.div
+                className="absolute top-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-indigo-500 rounded-full"
+                animate={{
+                  boxShadow: [
+                    '0 0 5px rgba(99, 102, 241, 0.8)',
+                    '0 0 12px rgba(99, 102, 241, 1)',
+                    '0 0 5px rgba(99, 102, 241, 0.8)'
+                  ]
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.2
+                }}
+              />
+              
+              {/* Avant-bras */}
+              <motion.div
+                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-16 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+                style={{
+                  transformOrigin: 'top center'
+                }}
+                animate={{
+                  rotate: [5, -15, 5]
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.7
+                }}
+              />
+            </motion.div>
+
+            {/* Jambes */}
+            <motion.div
+              className="absolute bottom-0 left-1/4 transform -translate-x-1/2 w-5 h-20 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+              animate={{
+                scaleY: [1, 0.98, 1]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+            <motion.div
+              className="absolute bottom-0 right-1/4 transform translate-x-1/2 w-5 h-20 bg-gradient-to-b from-slate-800 to-black rounded-lg border border-slate-700"
+              animate={{
+                scaleY: [1, 0.98, 1]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.2
+              }}
+            />
+          </motion.div>
+
+          {/* Effets de lumière autour du robot */}
+          {[...Array(8)].map((_, i) => (
+            <motion.div
+              key={`light-${i}`}
+              className="absolute w-1 h-1 bg-indigo-400 rounded-full"
+              style={{
+                left: `${50 + Math.cos(i * 45 * Math.PI / 180) * 80}px`,
+                top: `${50 + Math.sin(i * 45 * Math.PI / 180) * 80}px`,
+                boxShadow: '0 0 8px rgba(99, 102, 241, 0.8)'
+              }}
+              animate={{
+                opacity: [0, 1, 0],
+                scale: [0.5, 1.5, 0.5]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                delay: i * 0.2,
+                ease: "easeInOut"
+              }}
+            />
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Rayons de lumière en arrière-plan */}
+      <motion.div
+        className="absolute top-1/4 right-32 w-96 h-0.5 bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent"
+        animate={{
+          scaleX: [0.5, 1.5, 0.5],
+          opacity: [0.3, 0.8, 0.3]
+        }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+      <motion.div
+        className="absolute top-3/4 right-40 w-80 h-0.5 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent"
+        animate={{
+          scaleX: [1.5, 0.5, 1.5],
+          opacity: [0.8, 0.3, 0.8]
+        }}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 1
+        }}
+      />
+    </div>
+  );
+};
+
+export default AuraRobotBackground;
