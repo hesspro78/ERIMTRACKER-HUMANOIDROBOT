@@ -183,18 +183,27 @@ const AppContent = () => {
   return <MainApp />;
 };
 
+const AppWithBackground = () => {
+  const { backgroundType } = useAppSettings();
+
+  return (
+    <div className="min-h-screen text-foreground relative overflow-hidden">
+      {backgroundType === 'robot' && <AuraRobotBackground />}
+      <div className="relative z-10 bg-transparent">
+        <AppContent />
+      </div>
+      <Toaster />
+      <GlobalRobotAnimation />
+    </div>
+  );
+};
+
 const App = () => {
   return (
     <ThemeProvider>
       <AuthProvider>
         <AppSettingsProvider>
-          <div className="min-h-screen text-foreground relative overflow-hidden">
-            <div className="relative z-10 bg-transparent">
-              <AppContent />
-            </div>
-            <Toaster />
-            <GlobalRobotAnimation />
-          </div>
+          <AppWithBackground />
         </AppSettingsProvider>
       </AuthProvider>
     </ThemeProvider>
