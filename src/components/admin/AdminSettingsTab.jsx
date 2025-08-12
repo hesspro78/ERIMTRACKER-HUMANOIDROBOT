@@ -17,6 +17,8 @@ const AdminSettingsTab = () => {
     appName, setAppName,
     appLogo, setAppLogo,
     clockingBackground, setClockingBackground,
+    videoBackground, setVideoBackground,
+    backgroundType, setBackgroundType,
     clockInMessage, setClockInMessage,
     clockOutMessage, setClockOutMessage,
     notificationDuration, setNotificationDuration,
