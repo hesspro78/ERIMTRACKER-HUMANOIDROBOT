@@ -194,7 +194,6 @@ const App = () => {
       <AuthProvider>
         <AppSettingsProvider>
           <div className="min-h-screen text-foreground relative overflow-hidden">
-            <AuraRobotBackground />
             <div className="relative z-10 bg-transparent">
               <AppContent />
             </div>
