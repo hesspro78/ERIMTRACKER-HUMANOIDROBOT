@@ -49,7 +49,7 @@ const AuraRobotBackground = ({ className = '' }) => {
       ))}
 
       {/* Robot AURA au centre-droit */}
-      <div className="absolute right-20 top-1/2 transform -translate-y-1/2">
+      <div className="absolute right-10 top-1/2 transform -translate-y-1/2 opacity-80">
         <motion.div
           className="relative w-64 h-80"
           animate={{
