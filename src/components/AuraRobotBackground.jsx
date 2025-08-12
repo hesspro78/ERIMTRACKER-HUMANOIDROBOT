@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const AuraRobotBackground = ({ className = '' }) => {
   return (
-    <div className={`fixed inset-0 z-0 overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-black ${className}`}>
+    <div className={`fixed inset-0 z-[-1] overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-black ${className}`}>
       {/* Grille de fond futuriste */}
       <motion.div
         className="absolute inset-0 opacity-10"
