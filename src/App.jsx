@@ -180,7 +180,12 @@ const AppContent = () => {
     return <KioskLockScreen onUnlock={handleUnlock} />;
   }
 
-  return <MainApp />;
+  return (
+    <>
+      {backgroundType === 'robot' && <AuraRobotBackground />}
+      <MainApp />
+    </>
+  );
 };
 
 const App = () => {
