@@ -584,9 +584,13 @@ const AuraRobotBackground = ({ className = '' }) => {
         </motion.div>
       </div>
 
-      {/* Rayons de lumière en arrière-plan */}
+      {/* Rayons de lumière néon sophistiqués */}
       <motion.div
-        className="absolute top-1/4 right-32 w-96 h-0.5 bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent"
+        className="absolute top-1/4 right-32 w-96 h-0.5"
+        style={{
+          background: 'linear-gradient(to right, transparent, rgba(99, 102, 241, 0.6), rgba(139, 92, 246, 0.4), transparent)',
+          filter: 'blur(0.5px)'
+        }}
         animate={{
           scaleX: [0.5, 1.5, 0.5],
           opacity: [0.3, 0.8, 0.3]
@@ -598,7 +602,11 @@ const AuraRobotBackground = ({ className = '' }) => {
         }}
       />
       <motion.div
-        className="absolute top-3/4 right-40 w-80 h-0.5 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent"
+        className="absolute top-3/4 right-40 w-80 h-0.5"
+        style={{
+          background: 'linear-gradient(to right, transparent, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.4), transparent)',
+          filter: 'blur(0.5px)'
+        }}
         animate={{
           scaleX: [1.5, 0.5, 1.5],
           opacity: [0.8, 0.3, 0.8]
@@ -608,6 +616,44 @@ const AuraRobotBackground = ({ className = '' }) => {
           repeat: Infinity,
           ease: "easeInOut",
           delay: 1
+        }}
+      />
+
+      {/* Éclairage d'ambiance global */}
+      <motion.div
+        className="absolute top-1/3 right-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 80%)',
+          filter: 'blur(30px)'
+        }}
+        animate={{
+          scale: [1, 1.1, 1],
+          opacity: [0.4, 0.7, 0.4]
+        }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+
+      {/* Faisceau de lumière depuis le robot */}
+      <motion.div
+        className="absolute top-1/2 right-20 w-2 h-40 transform -translate-y-1/2 origin-bottom"
+        style={{
+          background: 'linear-gradient(to top, rgba(99, 102, 241, 0.4), transparent)',
+          filter: 'blur(1px)',
+          transform: 'rotate(75deg)'
+        }}
+        animate={{
+          opacity: [0.2, 0.6, 0.2],
+          scaleY: [0.8, 1.2, 0.8]
+        }}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 0.5
         }}
       />
     </div>
