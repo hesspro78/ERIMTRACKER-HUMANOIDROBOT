@@ -91,11 +91,26 @@ const AuraRobotBackground = ({ className = '' }) => {
               ease: "easeInOut"
             }}
           >
-            {/* Torse futuriste */}
+            {/* Torse futuriste avec finitions métalliques */}
             <motion.div
-              className="w-full h-32 bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl relative overflow-hidden border border-slate-700"
+              className="w-full h-32 rounded-2xl relative overflow-hidden border border-slate-600"
               style={{
-                boxShadow: '0 0 20px rgba(99, 102, 241, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.05)'
+                background: `
+                  linear-gradient(135deg,
+                    rgba(15, 23, 42, 0.95) 0%,
+                    rgba(30, 41, 59, 0.9) 25%,
+                    rgba(71, 85, 105, 0.8) 50%,
+                    rgba(30, 41, 59, 0.9) 75%,
+                    rgba(15, 23, 42, 0.95) 100%
+                  ),
+                  linear-gradient(45deg, transparent 30%, rgba(148, 163, 184, 0.1) 50%, transparent 70%)
+                `,
+                boxShadow: `
+                  0 0 20px rgba(99, 102, 241, 0.3),
+                  inset 0 0 20px rgba(255, 255, 255, 0.08),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.5)
+                `
               }}
             >
               {/* Lignes néon sur le torse */}
