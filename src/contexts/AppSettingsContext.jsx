@@ -16,6 +16,8 @@ export const AppSettingsProvider = ({ children }) => {
   const [kioskPassword] = useState('1234567800');
   const [kioskPasswordFailMessage] = useState('Mot de passe incorrect. Veuillez réessayer.');
   const [clockingBackground, setClockingBackground] = useState('/ocean-beach-aerial-view-scenery-hd-wallpaper-uhdpaper.com-20@0@f.jpg');
+  const [videoBackground, setVideoBackground] = useState('');
+  const [backgroundType, setBackgroundType] = useState('image'); // 'image', 'video', 'robot'
   const [clockInMessage, setClockInMessage] = useState('👋 Bienvenue {employee_name} ! ✅ Pointage d\'entrée à {timestamp}. Bonne journée !');
   const [clockOutMessage, setClockOutMessage] = useState('👋 Au revoir {employee_name} ! ✅ Sortie enregistrée à {timestamp}. Merci pour aujourd\'hui !');
   const [notificationDuration, setNotificationDuration] = useState(3000); // New state for notification duration
