@@ -4,11 +4,6 @@ import { motion } from 'framer-motion';
 const AuraRobotBackground = ({ className = '' }) => {
   return (
     <div className={`fixed inset-0 z-[-1] overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-black ${className}`}>
-      {/* Debug indicator - temporary */}
-      <div className="absolute top-4 left-4 text-cyan-400 text-sm z-50 opacity-70">
-        🤖 AURA Robot Active
-      </div>
-
       {/* Grille de fond futuriste */}
       <motion.div
         className="absolute inset-0 opacity-10"
