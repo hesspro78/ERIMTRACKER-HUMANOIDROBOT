@@ -73,10 +73,9 @@ const ClockingInterface = ({ onAdminAccess }) => {
 
 
 
-      <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden bg-cover bg-center"
-           style={{ backgroundImage: `url('${clockingBackground}')` }}>
-        {/* Overlay for glassmorphism effect */}
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+      <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+        {/* Overlay léger pour améliorer la lisibilité sans masquer le robot */}
+        <div className="absolute inset-0 bg-black/20 backdrop-blur-[0.5px]"></div>
         
         {/* Background animated elements - keep them but ensure they are behind the overlay */}
         <div className="absolute inset-0 overflow-hidden z-0">
