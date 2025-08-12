@@ -149,7 +149,7 @@ const MainApp = () => {
 };
 
 const AppContent = () => {
-  const { kioskPassword, loadingSettings } = useAppSettings();
+  const { kioskPassword, loadingSettings, backgroundType } = useAppSettings();
   const [isKioskUnlocked, setIsKioskUnlocked] = useState(false);
 
   useEffect(() => {
