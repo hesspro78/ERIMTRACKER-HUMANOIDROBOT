@@ -132,9 +132,11 @@ const AdminSettingsTab = () => {
     setAppName(tempAppName);
     setAppLogo(tempAppLogo);
     setClockingBackground(tempClockingBackground);
+    setVideoBackground(tempVideoBackground);
+    setBackgroundType(tempBackgroundType);
     setClockInMessage(tempClockInMessage);
     setClockOutMessage(tempClockOutMessage);
-    setNotificationDuration(tempNotificationDuration); // Save new duration
+    setNotificationDuration(tempNotificationDuration);
     toast({ title: "Succès", description: "Paramètres de l'application mis à jour." });
   };
 
