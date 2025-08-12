@@ -161,11 +161,25 @@ const AuraRobotBackground = ({ className = '' }) => {
               />
             </motion.div>
 
-            {/* Tête futuriste avec visage pixelisé */}
+            {/* Tête futuriste avec visage pixelisé et finition chrome */}
             <motion.div
-              className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-gradient-to-b from-slate-700 to-slate-800 rounded-xl relative overflow-hidden border border-slate-600"
+              className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-xl relative overflow-hidden border border-slate-500"
               style={{
-                boxShadow: '0 0 15px rgba(99, 102, 241, 0.4)'
+                background: `
+                  linear-gradient(135deg,
+                    rgba(51, 65, 85, 0.95) 0%,
+                    rgba(71, 85, 105, 0.9) 30%,
+                    rgba(148, 163, 184, 0.8) 50%,
+                    rgba(71, 85, 105, 0.9) 70%,
+                    rgba(51, 65, 85, 0.95) 100%
+                  )
+                `,
+                boxShadow: `
+                  0 0 15px rgba(99, 102, 241, 0.4),
+                  inset 0 0 10px rgba(255, 255, 255, 0.1),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.6)
+                `
               }}
               animate={{
                 rotateX: [-1, 1, -1],
