@@ -198,20 +198,59 @@ const AdminSettingsTab = () => {
 
       <Card className="glass-effect border-gradient">
         <CardHeader>
-          <CardTitle className="flex items-center text-foreground"><ImagePlus className="mr-2 h-5 w-5 text-blue-400" />Personnaliser l'Arrière-plan du Pointage</CardTitle>
-          <CardDescription>Changez l'image d'arrière-plan de l'interface de pointage.</CardDescription>
+          <CardTitle className="flex items-center text-foreground"><Monitor className="mr-2 h-5 w-5 text-cyan-400" />Gestion de l'Arrière-plan</CardTitle>
+          <CardDescription>Choisissez le type d'arrière-plan pour l'interface de pointage.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="clocking-background" className="text-muted-foreground">Image d'arrière-plan (JPG, PNG)</Label>
-            <Input id="clocking-background" type="file" accept=".jpg,.jpeg,.png" onChange={handleClockingBackgroundChange} className="file:text-blue-400 file:font-semibold hover:file:bg-blue-500/10 bg-background/70 border-muted-foreground/30 text-foreground"/>
-            {backgroundPreview && (
-              <div className="mt-2 p-2 border border-dashed border-muted-foreground/50 rounded-md inline-block">
-                <p className="text-xs text-muted-foreground mb-1">Aperçu de l'arrière-plan :</p>
-                <img-replace src={backgroundPreview} alt="Aperçu de l'arrière-plan" className="h-24 w-auto max-w-full object-cover rounded-sm"/>
-              </div>
-            )}
+            <Label htmlFor="background-type" className="text-muted-foreground">Type d'arrière-plan</Label>
+            <Select value={tempBackgroundType} onValueChange={setTempBackgroundType}>
+              <SelectTrigger className="bg-background/70 border-muted-foreground/30 text-foreground">
+                <SelectValue placeholder="Sélectionner le type d'arrière-plan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="robot">🤖 Robot AURA Animé</SelectItem>
+                <SelectItem value="image">🖼️ Image statique</SelectItem>
+                <SelectItem value="video">🎥 Vidéo/GIF animé</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
+
+          {tempBackgroundType === 'image' && (
+            <div className="space-y-2">
+              <Label htmlFor="clocking-background" className="text-muted-foreground">Image d'arrière-plan (JPG, PNG)</Label>
+              <Input id="clocking-background" type="file" accept=".jpg,.jpeg,.png" onChange={handleClockingBackgroundChange} className="file:text-blue-400 file:font-semibold hover:file:bg-blue-500/10 bg-background/70 border-muted-foreground/30 text-foreground"/>
+              {backgroundPreview && (
+                <div className="mt-2 p-2 border border-dashed border-muted-foreground/50 rounded-md inline-block">
+                  <p className="text-xs text-muted-foreground mb-1">Aperçu de l'image :</p>
+                  <img src={backgroundPreview} alt="Aperçu de l'arrière-plan" className="h-24 w-auto max-w-full object-cover rounded-sm"/>
+                </div>
+              )}
+            </div>
+          )}
+
+          {tempBackgroundType === 'video' && (
+            <div className="space-y-2">
+              <Label htmlFor="video-background" className="text-muted-foreground">Vidéo d'arrière-plan (MP4, WebM, GIF)</Label>
+              <Input id="video-background" type="file" accept=".mp4,.webm,.gif" onChange={handleVideoBackgroundChange} className="file:text-purple-400 file:font-semibold hover:file:bg-purple-500/10 bg-background/70 border-muted-foreground/30 text-foreground"/>
+              {videoPreview && (
+                <div className="mt-2 p-2 border border-dashed border-muted-foreground/50 rounded-md inline-block">
+                  <p className="text-xs text-muted-foreground mb-1">Aperçu de la vidéo :</p>
+                  <video src={videoPreview} controls className="h-24 w-auto max-w-full object-cover rounded-sm" muted />
+                </div>
+              )}
+            </div>
+          )}
+
+          {tempBackgroundType === 'robot' && (
+            <div className="p-4 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-lg border border-indigo-500/20">
+              <p className="text-sm text-muted-foreground">
+                🤖 Le robot AURA futuriste sera affiché en arrière-plan avec des animations fluides,
+                des effets néon et un style cyberpunk moderne.
+              </p>
+            </div>
+          )}
+
           <Button onClick={handleUpdateAppSettings} className="gradient-blue w-full sm:w-auto">
             <Save className="mr-2 h-4 w-4" />
             Mettre à jour l'arrière-plan
