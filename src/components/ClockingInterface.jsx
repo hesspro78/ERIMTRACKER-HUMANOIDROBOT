@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { QrCode, Clock, Settings } from 'lucide-react';
 import { useAppSettings } from '@/contexts/AppSettingsContext';
 import QRScannerPage from './QRScannerPage';
+import VideoBackground from './VideoBackground';
 
 const ClockingInterface = ({ onAdminAccess }) => {
   const { appName, appLogo, clockingBackground } = useAppSettings();
