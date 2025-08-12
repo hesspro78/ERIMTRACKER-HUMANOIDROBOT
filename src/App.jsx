@@ -149,7 +149,7 @@ const MainApp = () => {
 };
 
 const AppContent = () => {
-  const { kioskPassword, loadingSettings, backgroundType } = useAppSettings();
+  const { kioskPassword, loadingSettings } = useAppSettings();
   const [isKioskUnlocked, setIsKioskUnlocked] = useState(false);
 
   useEffect(() => {
@@ -180,12 +180,7 @@ const AppContent = () => {
     return <KioskLockScreen onUnlock={handleUnlock} />;
   }
 
-  return (
-    <>
-      {backgroundType === 'robot' && <AuraRobotBackground />}
-      <MainApp />
-    </>
-  );
+  return <MainApp />;
 };
 
 const App = () => {
