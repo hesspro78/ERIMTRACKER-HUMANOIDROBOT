@@ -162,32 +162,45 @@ const AuraRobotBackground = ({ className = '' }) => {
                 ease: "easeInOut"
               }}
             >
-              {/* Visage pixelisé AURA */}
-              <div className="absolute inset-2 grid grid-cols-6 grid-rows-6 gap-0.5">
-                {[...Array(36)].map((_, i) => (
-                  <motion.div
-                    key={`pixel-${i}`}
-                    className="bg-indigo-400 rounded-sm"
-                    style={{
-                      opacity: Math.random() > 0.7 ? 1 : 0
-                    }}
-                    animate={{
-                      opacity: [0, 1, 0],
-                      backgroundColor: [
-                        'rgb(99, 102, 241)',
-                        'rgb(139, 92, 246)',
-                        'rgb(59, 130, 246)',
-                        'rgb(99, 102, 241)'
-                      ]
-                    }}
-                    transition={{
-                      duration: 1 + Math.random(),
-                      repeat: Infinity,
-                      delay: Math.random() * 2,
-                      ease: "easeInOut"
-                    }}
-                  />
-                ))}
+              {/* Visage pixelisé AURA avec motifs plus complexes */}
+              <div className="absolute inset-2 grid grid-cols-8 grid-rows-8 gap-0.5">
+                {[...Array(64)].map((_, i) => {
+                  const row = Math.floor(i / 8);
+                  const col = i % 8;
+                  const isEyeArea = (row === 2 || row === 3) && (col === 2 || col === 5);
+                  const isMouthArea = (row === 5 || row === 6) && (col >= 2 && col <= 5);
+                  const isActive = isEyeArea || isMouthArea || Math.random() > 0.8;
+
+                  return (
+                    <motion.div
+                      key={`pixel-${i}`}
+                      className={`rounded-sm ${isEyeArea ? 'bg-cyan-400' : isMouthArea ? 'bg-purple-400' : 'bg-indigo-400'}`}
+                      style={{
+                        opacity: isActive ? 1 : 0
+                      }}
+                      animate={{
+                        opacity: isEyeArea ? [0.8, 1, 0.8] : [0, 1, 0],
+                        backgroundColor: isEyeArea
+                          ? ['rgb(34, 211, 238)', 'rgb(99, 102, 241)', 'rgb(34, 211, 238)']
+                          : isMouthArea
+                          ? ['rgb(139, 92, 246)', 'rgb(168, 85, 247)', 'rgb(139, 92, 246)']
+                          : [
+                              'rgb(99, 102, 241)',
+                              'rgb(139, 92, 246)',
+                              'rgb(59, 130, 246)',
+                              'rgb(99, 102, 241)'
+                            ],
+                        scale: isEyeArea ? [1, 1.2, 1] : [0.8, 1, 0.8]
+                      }}
+                      transition={{
+                        duration: isEyeArea ? 1.5 : (1 + Math.random()),
+                        repeat: Infinity,
+                        delay: isEyeArea ? 0 : Math.random() * 3,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  );
+                })}
               </div>
 
               {/* Yeux lumineux */}
