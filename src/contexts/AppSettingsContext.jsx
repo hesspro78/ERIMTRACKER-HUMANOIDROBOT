@@ -17,12 +17,12 @@ export const AppSettingsProvider = ({ children }) => {
   const [kioskPasswordFailMessage] = useState('Mot de passe incorrect. Veuillez réessayer.');
   const [clockingBackground, setClockingBackground] = useState('/ocean-beach-aerial-view-scenery-hd-wallpaper-uhdpaper.com-20@0@f.jpg');
   const [videoBackground, setVideoBackground] = useState('');
-  const [backgroundType, setBackgroundType] = useState('image'); // 'image', 'video', 'robot'
+  const [backgroundType, setBackgroundType] = useState('robot'); // 'image', 'video', 'robot'
   const [clockInMessage, setClockInMessage] = useState('👋 Bienvenue {employee_name} ! ✅ Pointage d\'entrée à {timestamp}. Bonne journée !');
   const [clockOutMessage, setClockOutMessage] = useState('👋 Au revoir {employee_name} ! ✅ Sortie enregistrée à {timestamp}. Merci pour aujourd\'hui !');
-  const [notificationDuration, setNotificationDuration] = useState(3000); // New state for notification duration
-  const [robotAnimationEnabled, setRobotAnimationEnabled] = useState(true); // Activer/désactiver l'animation robot
-  const [robotAnimationDuration, setRobotAnimationDuration] = useState(5000); // Durée de l'animation robot
+  const [notificationDuration, setNotificationDuration] = useState(3000);
+  const [robotAnimationEnabled, setRobotAnimationEnabled] = useState(true);
+  const [robotAnimationDuration, setRobotAnimationDuration] = useState(5000);
   const [loadingSettings, setLoadingSettings] = useState(true);
 
   const loadInitialSettings = useCallback(async () => {
@@ -31,6 +31,8 @@ export const AppSettingsProvider = ({ children }) => {
       const localAppName = localStorage.getItem('appName');
       const localAppLogo = localStorage.getItem('appLogo');
       const localClockingBackground = localStorage.getItem('clockingBackground');
+      const localVideoBackground = localStorage.getItem('videoBackground');
+      const localBackgroundType = localStorage.getItem('backgroundType');
       const localClockInMessage = localStorage.getItem('clockInMessage');
       const localClockOutMessage = localStorage.getItem('clockOutMessage');
       const localNotificationDuration = localStorage.getItem('notificationDuration');
@@ -40,6 +42,8 @@ export const AppSettingsProvider = ({ children }) => {
       if (localAppName) setAppName(localAppName);
       if (localAppLogo) setAppLogo(localAppLogo);
       if (localClockingBackground) setClockingBackground(localClockingBackground);
+      if (localVideoBackground) setVideoBackground(localVideoBackground);
+      if (localBackgroundType) setBackgroundType(localBackgroundType);
       if (localClockInMessage) setClockInMessage(localClockInMessage);
       if (localClockOutMessage) setClockOutMessage(localClockOutMessage);
       if (localNotificationDuration) setNotificationDuration(Number(localNotificationDuration));
@@ -48,24 +52,6 @@ export const AppSettingsProvider = ({ children }) => {
       
     } catch (e) {
       console.error("Error in loadInitialSettings:", e);
-      // Fallback to local storage if there's an issue
-      const localAppName = localStorage.getItem('appName');
-      const localAppLogo = localStorage.getItem('appLogo');
-      const localClockingBackground = localStorage.getItem('clockingBackground');
-      const localClockInMessage = localStorage.getItem('clockInMessage');
-      const localClockOutMessage = localStorage.getItem('clockOutMessage');
-      const localNotificationDuration = localStorage.getItem('notificationDuration');
-      const localRobotAnimationEnabled = localStorage.getItem('robotAnimationEnabled');
-      const localRobotAnimationDuration = localStorage.getItem('robotAnimationDuration');
-
-      if (localAppName) setAppName(localAppName);
-      if (localAppLogo) setAppLogo(localAppLogo);
-      if (localClockingBackground) setClockingBackground(localClockingBackground);
-      if (localClockInMessage) setClockInMessage(localClockInMessage);
-      if (localClockOutMessage) setClockOutMessage(localClockOutMessage);
-      if (localNotificationDuration) setNotificationDuration(Number(localNotificationDuration));
-      if (localRobotAnimationEnabled !== null) setRobotAnimationEnabled(localRobotAnimationEnabled === 'true');
-      if (localRobotAnimationDuration) setRobotAnimationDuration(Number(localRobotAnimationDuration));
     } finally {
       setLoadingSettings(false);
     }
@@ -93,6 +79,14 @@ export const AppSettingsProvider = ({ children }) => {
   }, [clockingBackground]);
 
   useEffect(() => {
+    localStorage.setItem('videoBackground', videoBackground);
+  }, [videoBackground]);
+
+  useEffect(() => {
+    localStorage.setItem('backgroundType', backgroundType);
+  }, [backgroundType]);
+
+  useEffect(() => {
     localStorage.setItem('clockInMessage', clockInMessage);
   }, [clockInMessage]);
 
@@ -117,6 +111,8 @@ export const AppSettingsProvider = ({ children }) => {
       if (key === 'appName') setAppName(newValue);
       else if (key === 'appLogo') setAppLogo(newValue);
       else if (key === 'clockingBackground') setClockingBackground(newValue);
+      else if (key === 'videoBackground') setVideoBackground(newValue);
+      else if (key === 'backgroundType') setBackgroundType(newValue);
       else if (key === 'clockInMessage') setClockInMessage(newValue);
       else if (key === 'clockOutMessage') setClockOutMessage(newValue);
       else if (key === 'notificationDuration') setNotificationDuration(Number(newValue));
@@ -138,6 +134,10 @@ export const AppSettingsProvider = ({ children }) => {
     kioskPasswordFailMessage,
     clockingBackground,
     setClockingBackground: (bg) => updateAppSetting('clockingBackground', bg),
+    videoBackground,
+    setVideoBackground: (video) => updateAppSetting('videoBackground', video),
+    backgroundType,
+    setBackgroundType: (type) => updateAppSetting('backgroundType', type),
     clockInMessage,
     setClockInMessage: (msg) => updateAppSetting('clockInMessage', msg),
     clockOutMessage,
