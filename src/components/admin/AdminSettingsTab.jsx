@@ -50,12 +50,15 @@ const AdminSettingsTab = () => {
     setLogoPreview(appLogo);
     setTempClockingBackground(clockingBackground);
     setBackgroundPreview(clockingBackground);
+    setTempVideoBackground(videoBackground);
+    setVideoPreview(videoBackground);
+    setTempBackgroundType(backgroundType);
     setTempClockInMessage(clockInMessage);
     setTempClockOutMessage(clockOutMessage);
     setTempNotificationDuration(notificationDuration);
     setTempRobotAnimationEnabled(robotAnimationEnabled);
     setTempRobotAnimationDuration(robotAnimationDuration);
-  }, [user, appName, appLogo, clockingBackground, clockInMessage, clockOutMessage, notificationDuration, robotAnimationEnabled, robotAnimationDuration]);
+  }, [user, appName, appLogo, clockingBackground, videoBackground, backgroundType, clockInMessage, clockOutMessage, notificationDuration, robotAnimationEnabled, robotAnimationDuration]);
 
   const handleAdminCredentialsChange = (e) => {
     setAdminCredentials({ ...adminCredentials, [e.target.name]: e.target.value });
@@ -120,7 +123,7 @@ const AdminSettingsTab = () => {
     setClockInMessage(tempClockInMessage);
     setClockOutMessage(tempClockOutMessage);
     setNotificationDuration(tempNotificationDuration); // Save new duration
-    toast({ title: "Succès", description: "Paramètres de l'application mis à jour." });
+    toast({ title: "Succès", description: "Param��tres de l'application mis à jour." });
   };
 
   return (
